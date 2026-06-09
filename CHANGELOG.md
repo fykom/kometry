@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 - 2026-06-09
+
+### Changed
+
+- Change package name from @komerce/telemetry to kometry
+- Remove dependency @komerce/telemetry from package.json
+
 ## 0.4.0 — 2026-06-05
 
 ### Breaking

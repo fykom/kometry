@@ -1,5 +1,5 @@
 {
-  "name": "@komerce/telemetry",
+  "name": "kometry",
   "version": "0.4.0",
   "description": "Cross-framework frontend observability (errors, logs, breadcrumbs) with provider schema",
   "type": "module",
@@ -229,7 +229,5 @@
     "access": "public",
     "provenance": true
   },
-  "dependencies": {
-    "@komerce/telemetry": "file:komerce-telemetry-0.2.0.tgz"
-  }
+  "dependencies": {}
 }
