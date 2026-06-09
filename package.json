@@ -1,0 +1,235 @@
+{
+  "name": "@komerce/telemetry",
+  "version": "0.4.0",
+  "description": "Cross-framework frontend observability (errors, logs, breadcrumbs) with provider schema",
+  "type": "module",
+  "sideEffects": [
+    "dist/setup/**/*.js",
+    "dist/setup/**/*.cjs",
+    "dist/runtime/**/*.js",
+    "dist/runtime/**/*.cjs",
+    "dist/providers/sentry/**/*.js",
+    "dist/providers/sentry/**/*.cjs",
+    "dist/chunk-*.js",
+    "dist/chunk-*.cjs"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./setup": {
+      "types": "./dist/setup/index.d.ts",
+      "import": "./dist/setup/index.js",
+      "require": "./dist/setup/index.cjs"
+    },
+    "./client": {
+      "types": "./dist/runtime/client.d.ts",
+      "import": "./dist/runtime/client.js",
+      "require": "./dist/runtime/client.cjs"
+    },
+    "./client/sentry": {
+      "types": "./dist/runtime/client/sentry.d.ts",
+      "import": "./dist/runtime/client/sentry.js",
+      "require": "./dist/runtime/client/sentry.cjs"
+    },
+    "./server": {
+      "types": "./dist/runtime/server.d.ts",
+      "import": "./dist/runtime/server.js",
+      "require": "./dist/runtime/server.cjs"
+    },
+    "./server/sentry": {
+      "types": "./dist/runtime/server/sentry.d.ts",
+      "import": "./dist/runtime/server/sentry.js",
+      "require": "./dist/runtime/server/sentry.cjs"
+    },
+    "./providers/console": {
+      "types": "./dist/providers/console/index.d.ts",
+      "import": "./dist/providers/console/index.js",
+      "require": "./dist/providers/console/index.cjs"
+    },
+    "./providers/http": {
+      "types": "./dist/providers/http/index.d.ts",
+      "import": "./dist/providers/http/index.js",
+      "require": "./dist/providers/http/index.cjs"
+    },
+    "./providers/callback": {
+      "types": "./dist/providers/callback/index.d.ts",
+      "import": "./dist/providers/callback/index.js",
+      "require": "./dist/providers/callback/index.cjs"
+    },
+    "./providers/sentry/client": {
+      "types": "./dist/providers/sentry/client/index.d.ts",
+      "import": "./dist/providers/sentry/client/index.js",
+      "require": "./dist/providers/sentry/client/index.cjs"
+    },
+    "./providers/sentry/server": {
+      "types": "./dist/providers/sentry/server/index.d.ts",
+      "import": "./dist/providers/sentry/server/index.js",
+      "require": "./dist/providers/sentry/server/index.cjs"
+    },
+    "./providers/sentry/react-router": {
+      "types": "./dist/providers/sentry/react-router/index.d.ts",
+      "import": "./dist/providers/sentry/react-router/index.js",
+      "require": "./dist/providers/sentry/react-router/index.cjs"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "import": "./dist/schema/index.js",
+      "require": "./dist/schema/index.cjs"
+    },
+    "./di": {
+      "types": "./dist/di/index.d.ts",
+      "import": "./dist/di/index.js",
+      "require": "./dist/di/index.cjs"
+    },
+    "./adapter/react": {
+      "types": "./dist/adapters/react.d.ts",
+      "import": "./dist/adapters/react.js",
+      "require": "./dist/adapters/react.cjs"
+    },
+    "./adapter/react-router": {
+      "types": "./dist/adapters/react-router.d.ts",
+      "import": "./dist/adapters/react-router.js",
+      "require": "./dist/adapters/react-router.cjs"
+    },
+    "./react-router/adapter": {
+      "types": "./dist/adapters/react-router.d.ts",
+      "import": "./dist/adapters/react-router.js",
+      "require": "./dist/adapters/react-router.cjs"
+    },
+    "./adapter/vue2": {
+      "types": "./dist/adapters/vue2.d.ts",
+      "import": "./dist/adapters/vue2.js",
+      "require": "./dist/adapters/vue2.cjs"
+    },
+    "./adapter/vue3": {
+      "types": "./dist/adapters/vue3.d.ts",
+      "import": "./dist/adapters/vue3.js",
+      "require": "./dist/adapters/vue3.cjs"
+    },
+    "./adapter/nuxt": {
+      "types": "./dist/adapters/nuxt.d.ts",
+      "import": "./dist/adapters/nuxt.js",
+      "require": "./dist/adapters/nuxt.cjs"
+    },
+    "./adapter/angular": {
+      "types": "./dist/adapters/angular.d.ts",
+      "import": "./dist/adapters/angular.js",
+      "require": "./dist/adapters/angular.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "setup.js",
+    "client.js",
+    "server.js",
+    "schema.js",
+    "di.js",
+    "adapter",
+    "providers",
+    "client",
+    "server",
+    "react-router",
+    "README.md",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "generate-shims": "node scripts/generate-shims.mjs",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:bundle": "node scripts/verify-shims.mjs && node scripts/bundle-smoke.mjs && node scripts/bundle-entry-smoke.mjs",
+    "pack:report": "npm run build && node scripts/pack-report.mjs",
+    "prepublishOnly": "npm run build && npm run typecheck && npm test && npm run test:bundle",
+    "test:e2e": "playwright test"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=15.0.0",
+    "@sentry/browser": "^8.0.0 || ^9.0.0 || ^10.0.0",
+    "@sentry/node": "^8.0.0 || ^9.0.0 || ^10.0.0",
+    "@sentry/profiling-node": "^8.0.0 || ^9.0.0 || ^10.0.0",
+    "@sentry/react": "^8.0.0 || ^9.0.0 || ^10.0.0",
+    "@sentry/react-router": "^8.0.0 || ^9.0.0 || ^10.0.0",
+    "react": ">=17.0.0",
+    "react-dom": ">=17.0.0",
+    "react-router": ">=7.0.0",
+    "vue": ">=2.6.0 || >=3.2.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "@sentry/browser": {
+      "optional": true
+    },
+    "@sentry/node": {
+      "optional": true
+    },
+    "@sentry/profiling-node": {
+      "optional": true
+    },
+    "@sentry/react": {
+      "optional": true
+    },
+    "@sentry/react-router": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "react-router": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@sentry/browser": "^8.55.2",
+    "@sentry/node": "^10.55.0",
+    "@sentry/profiling-node": "^10.55.0",
+    "@sentry/react": "^10.55.0",
+    "@sentry/react-router": "^10.55.0",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "esbuild": "^0.25.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router": "^7.6.2",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2",
+    "vue": "^3.5.13"
+  },
+  "keywords": [
+    "telemetry",
+    "error-tracking",
+    "react",
+    "vue",
+    "angular",
+    "nuxt"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/komerce/telemetry.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@komerce/telemetry": "file:komerce-telemetry-0.2.0.tgz"
+  }
+}
