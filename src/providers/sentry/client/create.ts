@@ -1,16 +1,16 @@
 import type { TelemetryEvent, TelemetryProvider } from "../../../core/types.js";
+import type { SentryClientRegistry } from "../registry.js";
 import type { SentryProviderConfig } from "../schema.js";
+import { sendTelemetryEventToSentry } from "../send-event.js";
+import type { SentryLike } from "../types.js";
 import { buildSentryInitOptions } from "./init.js";
 import { prepareSentryProvider } from "./prepare.js";
-import { sendTelemetryEventToSentry } from "../send-event.js";
-import type { SentryClientRegistry } from "../registry.js";
-import type { SentryLike } from "../types.js";
 
 export type {
-  SentryLike,
-  SentryCaptureContext,
-  SentryLogger,
   SentryBreadcrumb,
+  SentryCaptureContext,
+  SentryLike,
+  SentryLogger,
 } from "../types.js";
 
 const initPromises = new Map<string, Promise<void>>();
@@ -76,7 +76,7 @@ export async function ensureSentryInitialized(
 
     const sdkClient = Sentry.getClient?.();
     if (!sdkClient && config.dsn) {
-      const initOptions = await buildSentryInitOptions(config);
+      const initOptions = await buildSentryInitOptions(config, registry);
       Sentry.init?.(initOptions);
     }
   })();

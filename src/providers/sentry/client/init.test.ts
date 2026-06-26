@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { buildSentryInitOptions } from "./init.js";
+import { SentryClientRegistry } from "../registry.js";
 import type { SentryProviderConfig } from "../schema.js";
+import { buildSentryInitOptions } from "./init.js";
 
 const baseConfig: SentryProviderConfig = {
   type: "sentry",
@@ -11,19 +12,21 @@ const baseConfig: SentryProviderConfig = {
 
 describe("buildSentryInitOptions (client)", () => {
   it("merges tracing sample rate when features.tracing is enabled", async () => {
+    const registry = new SentryClientRegistry();
     const options = await buildSentryInitOptions({
       ...baseConfig,
       features: { tracing: { tracesSampleRate: 0.2 } },
-    });
+    }, registry);
     expect(options.tracesSampleRate).toBe(0.2);
   });
 
   it("does not override initOptions sample rates", async () => {
+    const registry = new SentryClientRegistry();
     const options = await buildSentryInitOptions({
       ...baseConfig,
       features: { tracing: true },
       initOptions: { tracesSampleRate: 0.5 },
-    });
+    }, registry);
     expect(options.tracesSampleRate).toBe(0.5);
   });
 });

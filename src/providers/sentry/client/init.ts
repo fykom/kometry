@@ -1,4 +1,3 @@
-import type { SentryProviderConfig } from "../schema.js";
 import {
   resolveLogsOptions,
   resolveProfilingOptions,
@@ -7,6 +6,8 @@ import {
   resolveTracingOptions,
 } from "../features.js";
 import { getReactRouterSentryLoaders } from "../react-router-registry.js";
+import type { SentryClientRegistry } from "../registry.js";
+import type { SentryProviderConfig } from "../schema.js";
 
 type IntegrationFactory = (options?: Record<string, unknown>) => unknown;
 
@@ -24,7 +25,14 @@ function mergeIntegrations(
 
 async function loadBrowserIntegration(
   exportName: string,
+  registry: SentryClientRegistry,
 ): Promise<IntegrationFactory | undefined> {
+  const loaded = registry.getLoaded("client");
+  if (loaded && typeof loaded === "object" && exportName in loaded) {
+    const factory = (loaded as unknown as Record<string, unknown>)[exportName];
+    if (typeof factory === "function") return factory as IntegrationFactory;
+  }
+
   try {
     const mod = await lazyImport("@sentry/browser");
     const factory = mod[exportName];
@@ -39,6 +47,7 @@ async function loadBrowserIntegration(
 
 export async function buildSentryInitOptions(
   config: SentryProviderConfig,
+  registry: SentryClientRegistry,
 ): Promise<Record<string, unknown>> {
   const options: Record<string, unknown> = {
     dsn: config.dsn,
@@ -85,6 +94,7 @@ export async function buildSentryInitOptions(
     if (!routingIntegrationAdded) {
       const browserTracingIntegration = await loadBrowserIntegration(
         "browserTracingIntegration",
+        registry,
       );
       if (browserTracingIntegration) {
         integrations.push(
@@ -104,7 +114,7 @@ export async function buildSentryInitOptions(
 
   const replay = resolveReplayOptions(features.replay);
   if (replay) {
-    const replayIntegration = await loadBrowserIntegration("replayIntegration");
+    const replayIntegration = await loadBrowserIntegration("replayIntegration", registry);
     if (replayIntegration) {
       integrations.push(
         replayIntegration({
@@ -125,6 +135,7 @@ export async function buildSentryInitOptions(
   if (profiling) {
     const browserProfilingIntegration = await loadBrowserIntegration(
       "browserProfilingIntegration",
+      registry,
     );
     if (browserProfilingIntegration) {
       integrations.push(browserProfilingIntegration());

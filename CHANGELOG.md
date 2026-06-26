@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 - 2026-06-26
+
+### Fixed
+
+- Fix react router sentry integration, which can't detect @sentry/browser dependency in runtime
+
 ## 0.4.1 - 2026-06-09
 
 ### Changed
